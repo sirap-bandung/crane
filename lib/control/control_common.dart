@@ -100,8 +100,6 @@ class InfrastructureSelectionField extends FormField<InfrastructureRecord> {
     super.initialValue,
     required ValueChanged<InfrastructureRecord> onChanged,
   }) : super(
-         validator: (value) =>
-             value == null ? 'Select a ${label.toLowerCase()}.' : null,
          builder: (state) => InputDecorator(
            decoration: InputDecoration(
              labelText: label,
