@@ -43,8 +43,8 @@ class _PortManagementPageState extends State<PortManagementPage> {
   int _loadVersion = 0;
   bool get _live =>
       widget.connected ||
-      widget.gateway != null ||
-      widget.storageGateway != null;
+          widget.gateway != null ||
+          widget.storageGateway != null;
 
   @override
   void initState() {
@@ -127,10 +127,10 @@ class _PortManagementPageState extends State<PortManagementPage> {
   }
 
   Future<void> _serverForm(
-    String type, {
-    InfrastructureRecord? record,
-    InfrastructureRecord? parent,
-  }) async {
+      String type, {
+        InfrastructureRecord? record,
+        InfrastructureRecord? parent,
+      }) async {
     final gateway = widget.gateway!;
     final name = TextEditingController(text: record?.name ?? '');
     final identification = TextEditingController(
@@ -200,7 +200,7 @@ class _PortManagementPageState extends State<PortManagementPage> {
                 final required = requiredText(v);
                 if (required != null) return required;
                 return (type == 'Port' || type == 'Wharf') &&
-                        v!.trim().length < 2
+                    v!.trim().length < 2
                     ? 'Enter at least 2 characters.'
                     : null;
               },
@@ -386,22 +386,22 @@ class _PortManagementPageState extends State<PortManagementPage> {
           final updated = _records
               .map(
                 (r) => InfrastructureRecord(
-                  id: r.id,
-                  type: r.type,
-                  name: (r.type == record.type && r.id == record.id)
-                      ? name.text
-                      : r.name,
-                  identification: (r.type == record.type && r.id == record.id)
-                      ? identification.text
-                      : r.identification,
-                  locationLabel: r.locationLabel == record.name
-                      ? name.text
-                      : r.locationLabel,
-                  area: r.area,
-                  currentUsage: r.currentUsage,
-                  usageLimit: r.usageLimit,
-                ),
-              )
+              id: r.id,
+              type: r.type,
+              name: (r.type == record.type && r.id == record.id)
+                  ? name.text
+                  : r.name,
+              identification: (r.type == record.type && r.id == record.id)
+                  ? identification.text
+                  : r.identification,
+              locationLabel: r.locationLabel == record.name
+                  ? name.text
+                  : r.locationLabel,
+              area: r.area,
+              currentUsage: r.currentUsage,
+              usageLimit: r.usageLimit,
+            ),
+          )
               .toList();
           setState(() => _records = updated);
           widget.onChanged(updated);
@@ -421,8 +421,8 @@ class _PortManagementPageState extends State<PortManagementPage> {
     if (_live) return null;
     // Preview records identify parents by name, so ambiguous names are not allowed.
     if (_records.any(
-      (r) =>
-          !(r.id == current?.id && r.type == current?.type) &&
+          (r) =>
+      !(r.id == current?.id && r.type == current?.type) &&
           r.name.trim().toLowerCase() == value!.trim().toLowerCase(),
     )) {
       return 'This name is already used by another facility.';
@@ -431,11 +431,11 @@ class _PortManagementPageState extends State<PortManagementPage> {
   }
 
   void _save(
-    InfrastructureRecord record,
-    String name,
-    String identification,
-    String location,
-  ) {
+      InfrastructureRecord record,
+      String name,
+      String identification,
+      String location,
+      ) {
     _publish(
       _records.map((r) {
         final editing = r.id == record.id && r.type == record.type;
@@ -514,9 +514,9 @@ class _PortManagementPageState extends State<PortManagementPage> {
     final children = _records
         .where(
           (r) =>
-              r.locationLabel == record.name &&
-              !(r.type == record.type && r.id == record.id),
-        )
+      r.locationLabel == record.name &&
+          !(r.type == record.type && r.id == record.id),
+    )
         .toList();
     final confirmed = await showDialog<bool>(
       context: context,
@@ -587,8 +587,8 @@ class _PortManagementPageState extends State<PortManagementPage> {
               items: storageTypes
                   .map(
                     (value) =>
-                        DropdownMenuItem(value: value, child: Text(value)),
-                  )
+                    DropdownMenuItem(value: value, child: Text(value)),
+              )
                   .toList(),
               onChanged: (value) {
                 if (value != null) type = value;
@@ -681,18 +681,18 @@ class _PortManagementPageState extends State<PortManagementPage> {
     final selected = widget.storage
         ? null
         : _records
-              .where((r) => r.type == 'Port' && r.id == _selectedPortId)
-              .firstOrNull;
+        .where((r) => r.type == 'Port' && r.id == _selectedPortId)
+        .firstOrNull;
     final records = _records
         .where(
           (r) =>
-              widget.storage ? storageTypes.contains(r.type) : r.type == 'Port',
-        )
+      widget.storage ? storageTypes.contains(r.type) : r.type == 'Port',
+    )
         .where(
           (r) => '${r.name} ${r.identification} ${r.type} ${r.locationLabel}'
-              .toLowerCase()
-              .contains(query),
-        )
+          .toLowerCase()
+          .contains(query),
+    )
         .toList();
     return ListView(
       padding: const EdgeInsets.all(24),
@@ -795,7 +795,7 @@ class _PortManagementPageState extends State<PortManagementPage> {
                           ? 'Refresh storage'
                           : 'Refresh ports',
                       onPressed:
-                          (!_live && widget.onRefresh == null) || _refreshing
+                      (!_live && widget.onRefresh == null) || _refreshing
                           ? null
                           : _refresh,
                       icon: const Icon(Icons.refresh_rounded),
@@ -832,87 +832,87 @@ class _PortManagementPageState extends State<PortManagementPage> {
                     rows: records
                         .map(
                           (record) => DataRow(
-                            onSelectChanged: (_) => _openRecord(record),
-                            cells: [
-                              DataCell(Text('${record.id}')),
-                              if (widget.storage)
-                                DataCell(
-                                  StatusChip(
-                                    label: record.type,
-                                    color: const Color(0xFF397BC5),
-                                  ),
-                                ),
-                              DataCell(
-                                Text(
-                                  record.name,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
+                        onSelectChanged: (_) => _openRecord(record),
+                        cells: [
+                          DataCell(Text('${record.id}')),
+                          if (widget.storage)
+                            DataCell(
+                              StatusChip(
+                                label: record.type,
+                                color: const Color(0xFF397BC5),
                               ),
-                              if (!(_live && widget.storage))
-                                DataCell(Text(record.identification)),
-                              if (!_live || widget.storage)
-                                DataCell(Text(record.locationLabel)),
-                              if (widget.storage)
-                                DataCell(
-                                  Text(
-                                    _live
-                                        ? (record.type == 'Liquid Tank'
-                                              ? '${record.usageLimit} L capacity'
-                                              : '${record.currentUsage} ${record.type == 'Warehouse' ? 'cargo records' : 'containers'}')
-                                        : '${record.currentUsage} / ${record.usageLimit}',
-                                  ),
-                                ),
-                              if (_live && widget.storage)
-                                DataCell(
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      IconButton(
-                                        tooltip: 'Edit ${record.type}',
-                                        icon: const Icon(Icons.edit_outlined),
-                                        onPressed: () => _edit(record),
-                                      ),
-                                      if (record.type != 'Liquid Tank')
-                                        IconButton(
-                                          tooltip: record.type == 'Warehouse'
-                                              ? 'Manage cargos'
-                                              : 'Manage containers',
-                                          icon: const Icon(
-                                            Icons.inventory_2_outlined,
-                                          ),
-                                          onPressed: () => _storageForm(
-                                            record: record,
-                                            contents: true,
-                                          ),
-                                        ),
-                                      IconButton(
-                                        tooltip: 'Delete ${record.type}',
-                                        icon: const Icon(Icons.delete_outline),
-                                        onPressed: () => _deleteStorage(record),
-                                      ),
-                                    ],
-                                  ),
-                                )
-                              else
-                                DataCell(
-                                  IconButton(
-                                    tooltip: widget.storage
-                                        ? 'Edit ${record.type}'
-                                        : 'View port',
-                                    icon: Icon(
-                                      widget.storage
-                                          ? Icons.edit_outlined
-                                          : Icons.visibility_outlined,
-                                    ),
-                                    onPressed: () => _openRecord(record),
-                                  ),
-                                ),
-                            ],
+                            ),
+                          DataCell(
+                            Text(
+                              record.name,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                           ),
-                        )
+                          if (!(_live && widget.storage))
+                            DataCell(Text(record.identification)),
+                          if (!_live || widget.storage)
+                            DataCell(Text(record.locationLabel)),
+                          if (widget.storage)
+                            DataCell(
+                              Text(
+                                _live
+                                    ? (record.type == 'Liquid Tank'
+                                    ? '${record.usageLimit} L capacity'
+                                    : '${record.currentUsage} ${record.type == 'Warehouse' ? 'cargo records' : 'containers'}')
+                                    : '${record.currentUsage} / ${record.usageLimit}',
+                              ),
+                            ),
+                          if (_live && widget.storage)
+                            DataCell(
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  IconButton(
+                                    tooltip: 'Edit ${record.type}',
+                                    icon: const Icon(Icons.edit_outlined),
+                                    onPressed: () => _edit(record),
+                                  ),
+                                  if (record.type != 'Liquid Tank')
+                                    IconButton(
+                                      tooltip: record.type == 'Warehouse'
+                                          ? 'Manage cargos'
+                                          : 'Manage containers',
+                                      icon: const Icon(
+                                        Icons.inventory_2_outlined,
+                                      ),
+                                      onPressed: () => _storageForm(
+                                        record: record,
+                                        contents: true,
+                                      ),
+                                    ),
+                                  IconButton(
+                                    tooltip: 'Delete ${record.type}',
+                                    icon: const Icon(Icons.delete_outline),
+                                    onPressed: () => _deleteStorage(record),
+                                  ),
+                                ],
+                              ),
+                            )
+                          else
+                            DataCell(
+                              IconButton(
+                                tooltip: widget.storage
+                                    ? 'Edit ${record.type}'
+                                    : 'View port',
+                                icon: Icon(
+                                  widget.storage
+                                      ? Icons.edit_outlined
+                                      : Icons.visibility_outlined,
+                                ),
+                                onPressed: () => _openRecord(record),
+                              ),
+                            ),
+                        ],
+                      ),
+                    )
                         .toList(),
                   ),
                 ),
@@ -991,11 +991,11 @@ class _PortDetailsState extends State<_PortDetails> {
     final children = widget.records
         .where(
           (r) =>
-              r.type != 'Port' &&
-              !_PortManagementPageState.storageTypes.contains(r.type) &&
-              r.isChildOf(record) &&
-              !path.contains('${r.type}:${r.id}'),
-        )
+      r.type != 'Port' &&
+          !_PortManagementPageState.storageTypes.contains(r.type) &&
+          r.isChildOf(record) &&
+          !path.contains('${r.type}:${r.id}'),
+    )
         .toList();
     final childTypes = switch (record.type) {
       'Port' => const ['Terminal', 'Channel', 'Anchorage'],
@@ -1048,8 +1048,15 @@ class _PortDetailsState extends State<_PortDetails> {
       child: ExpansionTile(
         key: ValueKey('facility-${record.type}-${record.id}'),
         initiallyExpanded: _expanded,
-        maintainState: true,
-        onExpansionChanged: (value) => setState(() => _expanded = value),
+        maintainState: false,
+        onExpansionChanged: (value) {
+          // Restoring nested tiles can notify while the tree is building.
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && _expanded != value) {
+              setState(() => _expanded = value);
+            }
+          });
+        },
         shape: const Border(),
         collapsedShape: const Border(),
         tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -1074,92 +1081,82 @@ class _PortDetailsState extends State<_PortDetails> {
             children: [
               Form(
                 key: _form,
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final width = constraints.maxWidth >= 650
-                        ? (constraints.maxWidth - 16) / 2
-                        : constraints.maxWidth;
-                    return Wrap(
-                      spacing: 16,
-                      runSpacing: 20,
-                      children: [
-                        SizedBox(
-                          width: width,
-                          child: TextFormField(
-                            controller: _name,
-                            readOnly: !_editing,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF1C2E3D),
-                            ),
-                            decoration: fieldDecoration.copyWith(
-                              labelText: 'Name',
-                              prefixIcon: const Icon(
-                                Icons.business_outlined,
-                                size: 21,
-                              ),
-                            ),
-                            validator: (value) =>
-                                widget.validateName(value, current: record),
-                          ),
+                // Separate input scroll offsets from the expansion state in PageStorage.
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextFormField(
+                      key: const PageStorageKey('name-field'),
+                      controller: _name,
+                      readOnly: !_editing,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF1C2E3D),
+                      ),
+                      decoration: fieldDecoration.copyWith(
+                        labelText: 'Name',
+                        prefixIcon: const Icon(
+                          Icons.business_outlined,
+                          size: 21,
                         ),
-                        SizedBox(
-                          width: width,
-                          child: TextFormField(
-                            controller: _identification,
-                            readOnly: !_editing,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF1C2E3D),
-                            ),
-                            decoration: fieldDecoration.copyWith(
-                              labelText: widget.onEdit == null
-                                  ? 'Identification'
-                                  : record.type == 'Port'
-                                  ? 'Callsign'
-                                  : record.type == 'Terminal'
-                                  ? 'Terminal type'
-                                  : 'Identification',
-                              prefixIcon: const Icon(Icons.tag, size: 21),
-                            ),
-                            validator: requiredText,
-                          ),
+                      ),
+                      validator: (value) =>
+                          widget.validateName(value, current: record),
+                    ),
+                    const SizedBox(height: 20),
+                    TextFormField(
+                      key: const PageStorageKey('identification-field'),
+                      controller: _identification,
+                      readOnly: !_editing,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF1C2E3D),
+                      ),
+                      decoration: fieldDecoration.copyWith(
+                        labelText: widget.onEdit == null
+                            ? 'Identification'
+                            : record.type == 'Port'
+                            ? 'Callsign'
+                            : record.type == 'Terminal'
+                            ? 'Terminal type'
+                            : 'Identification',
+                        prefixIcon: const Icon(Icons.tag, size: 21),
+                      ),
+                      validator: requiredText,
+                    ),
+                    if (widget.onEdit == null || record.type != 'Port') ...[
+                      const SizedBox(height: 20),
+                      TextFormField(
+                        key: const PageStorageKey('location-field'),
+                        controller: _location,
+                        readOnly: !_editing || record.type != 'Port',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Color(0xFF536273),
                         ),
-                        if (widget.onEdit == null || record.type != 'Port')
-                          SizedBox(
-                            width: constraints.maxWidth,
-                            child: TextFormField(
-                              controller: _location,
-                              readOnly: !_editing || record.type != 'Port',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                color: Color(0xFF536273),
-                              ),
-                              decoration: fieldDecoration.copyWith(
-                                fillColor: record.type != 'Port'
-                                    ? const Color(0xFFF7F9FC)
-                                    : fieldDecoration.fillColor,
-                                prefixIcon: Icon(
-                                  record.type == 'Port'
-                                      ? Icons.location_on_outlined
-                                      : Icons.account_tree_outlined,
-                                  size: 21,
-                                ),
-                                labelText: record.type == 'Port'
-                                    ? 'Location'
-                                    : 'Parent',
-                                suffixIcon: record.type != 'Port'
-                                    ? const Icon(Icons.lock_outline, size: 18)
-                                    : null,
-                              ),
-                              validator: requiredText,
-                            ),
+                        decoration: fieldDecoration.copyWith(
+                          fillColor: record.type != 'Port'
+                              ? const Color(0xFFF7F9FC)
+                              : fieldDecoration.fillColor,
+                          prefixIcon: Icon(
+                            record.type == 'Port'
+                                ? Icons.location_on_outlined
+                                : Icons.account_tree_outlined,
+                            size: 21,
                           ),
-                      ],
-                    );
-                  },
+                          labelText: record.type == 'Port'
+                              ? 'Location'
+                              : 'Parent',
+                          suffixIcon: record.type != 'Port'
+                              ? const Icon(Icons.lock_outline, size: 18)
+                              : null,
+                        ),
+                        validator: requiredText,
+                      ),
+                    ],
+                  ],
                 ),
               ),
               if (widget.onEdit != null) ...[
